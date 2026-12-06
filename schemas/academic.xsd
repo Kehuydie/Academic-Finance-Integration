@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ptit.edu.vn/academic" xmlns:a="http://ptit.edu.vn/academic" elementFormDefault="qualified">
+<xs:element name="AcademicRegistration">
+ <xs:complexType>
+  <xs:sequence>
+   <xs:element name="Student"><xs:complexType><xs:sequence>
+    <xs:element name="StudentId" type="a:StudentId"/><xs:element name="FullName" type="xs:string"/>
+    <xs:element name="Email" type="a:Email"/><xs:element name="Major" type="xs:string"/>
+   </xs:sequence></xs:complexType></xs:element>
+   <xs:element name="Semester"><xs:complexType><xs:sequence><xs:element name="SemesterId" type="a:SemesterId"/><xs:element name="SemesterName" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+   <xs:element name="Courses"><xs:complexType><xs:sequence><xs:element name="Course" minOccurs="1" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+    <xs:element name="CourseId" type="a:CourseId"/><xs:element name="CourseName" type="xs:string"/>
+    <xs:element name="Credits" type="a:Credits"/><xs:element name="TuitionPerCredit" type="a:PositiveMoney"/>
+   </xs:sequence></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+  </xs:sequence>
+  <xs:attribute name="registrationId" type="a:RegistrationId" use="required"/><xs:attribute name="createdAt" type="xs:dateTime" use="required"/>
+ </xs:complexType>
+ <xs:unique name="uniqueCourse"><xs:selector xpath="a:Courses/a:Course"/><xs:field xpath="a:CourseId"/></xs:unique>
+</xs:element>
+<xs:simpleType name="StudentId"><xs:restriction base="xs:string"><xs:pattern value="[A-Z0-9]{5,15}"/></xs:restriction></xs:simpleType>
+<xs:simpleType name="CourseId"><xs:restriction base="xs:string"><xs:pattern value="[A-Z]{2,5}[0-9]{3,5}"/></xs:restriction></xs:simpleType>
+<xs:simpleType name="SemesterId"><xs:restriction base="xs:string"><xs:pattern value="[0-9]{5}"/></xs:restriction></xs:simpleType>
+<xs:simpleType name="RegistrationId"><xs:restriction base="xs:string"><xs:pattern value="REG[0-9]{8,14}"/></xs:restriction></xs:simpleType>
+<xs:simpleType name="Email"><xs:restriction base="xs:string"><xs:pattern value="[^@ ]+@[^@ ]+\.[^@ ]+"/></xs:restriction></xs:simpleType>
+<xs:simpleType name="Credits"><xs:restriction base="xs:integer"><xs:minInclusive value="1"/><xs:maxInclusive value="6"/></xs:restriction></xs:simpleType>
+<xs:simpleType name="PositiveMoney"><xs:restriction base="xs:decimal"><xs:minExclusive value="0"/></xs:restriction></xs:simpleType>
+</xs:schema>

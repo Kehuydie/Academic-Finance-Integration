@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ptit.edu.vn/finance" xmlns:f="http://ptit.edu.vn/finance" elementFormDefault="qualified">
+<xs:element name="FinanceInvoice"><xs:complexType><xs:sequence>
+<xs:element name="Customer"><xs:complexType><xs:sequence><xs:element name="CustomerId" type="xs:string"/><xs:element name="CustomerName" type="xs:string"/><xs:element name="Email" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+<xs:element name="Semester" type="xs:string"/>
+<xs:element name="InvoiceDetails"><xs:complexType><xs:sequence><xs:element name="Item" minOccurs="1" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+<xs:element name="CourseCode" type="xs:string"/><xs:element name="Description" type="xs:string"/><xs:element name="Credits" type="xs:positiveInteger"/><xs:element name="UnitPrice" type="xs:decimal"/><xs:element name="Amount" type="xs:decimal"/>
+</xs:sequence></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+<xs:element name="TotalCredits" type="xs:positiveInteger"/><xs:element name="TotalAmount" type="xs:decimal"/><xs:element name="Status" type="xs:string"/>
+</xs:sequence><xs:attribute name="invoiceId" type="xs:string" use="required"/><xs:attribute name="sourceRegistrationId" type="xs:string" use="required"/><xs:attribute name="generatedAt" type="xs:dateTime" use="required"/></xs:complexType></xs:element>
+</xs:schema>
